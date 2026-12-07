@@ -70,7 +70,8 @@ function renderProjects() {
   const count = document.querySelector("#project-count");
   const detailByArchiveTitle = {
     "웅진씽크빅 스마트올, 씽크빅 운영": "woongjin-smartall",
-    "현대 핵심가치 사이트 운영/리뉴얼 구축": "hyundai-motor-operation",
+    "현대기아자동차 핵심가치 사이트 운영": "hyundai-motor-operation",
+    "현대기아자동차 핵심가치 사이트 리뉴얼 구축": "hyundai-motor-operation",
     "현대자동차 울산문화센터 사이트 운영": "hyundai-motor-operation",
     "대교 눈높이 국어 리뉴얼": "daekyo-korean",
     "식품산업 비즈니스 플랫폼": "food-business-platform",
@@ -147,7 +148,7 @@ function renderDetail() {
         <section class="case-section" id="impact"><h2>프로젝트를 통해 만든 변화</h2><ul class="impact-list">${p.impact.map(x => `<li>${x}</li>`).join("")}</ul></section>
         <nav class="project-sequence" aria-label="다른 프로젝트 보기">
           ${previous ? `<a class="sequence-project previous" href="${projectUrl(previous.slug)}"><span>이전 프로젝트</span><strong>← ${previous.title}</strong></a>` : `<span class="sequence-project is-empty" aria-hidden="true"></span>`}
-          <a class="sequence-all" href="projects.html"><span>Project archive</span><strong>57개 프로젝트 전체 보기</strong></a>
+          <a class="sequence-all" href="projects.html"><span>Project archive</span><strong>60개 프로젝트 전체 보기</strong></a>
           ${next ? `<a class="sequence-project next" href="${projectUrl(next.slug)}"><span>다음 프로젝트</span><strong>${next.title} →</strong></a>` : `<span class="sequence-project is-empty" aria-hidden="true"></span>`}
         </nav>
       </article>
