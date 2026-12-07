@@ -44,4 +44,9 @@
     color: var(--ink, #12303d);
     font-weight: 600;
   }
+  body[data-page="projects"] .project-index .index-row span:nth-of-type(3) {
+    flex: 0 0 100%;
+    display: block;
+    margin: 4px 0 0;
+  }
 }

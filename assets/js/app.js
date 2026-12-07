@@ -7,6 +7,21 @@ const formatPeriod = (value = "") => String(value)
   .replace(/\s*~\s*/g, " – ")
   .replace(/(\d{4})[.-](\d{1,2})(?!\d)/g, (_, year, month) => `${year}.${month.padStart(2, "0")}`);
 
+const periodWithMonths = (value = "") => {
+  const text = formatPeriod(value);
+  const found = [...String(value).matchAll(/(\d{4})[.-](\d{1,2})(?!\d)/g)];
+  if (!found.length) return text;
+  const start = Number(found[0][1]) * 12 + Number(found[0][2]) - 1;
+  let end;
+  if (found.length > 1) end = Number(found[1][1]) * 12 + Number(found[1][2]) - 1;
+  else { const now = new Date(); end = now.getFullYear() * 12 + now.getMonth(); }
+  const total = end - start + 1;
+  if (total < 1) return text;
+  const years = Math.floor(total / 12), months = total % 12;
+  const label = [years ? `${years}년` : "", months ? `${months}개월` : ""].filter(Boolean).join(" ");
+  return `${text} (${label})`;
+};
+
 function visual(project, loading = "lazy") {
   if (project.image) {
     return `<div class="project-visual"><img src="${project.image}" alt="${project.imageAlt || ""}" loading="${loading}"></div>`;
@@ -94,7 +109,7 @@ function renderProjects() {
       const tag = slug ? "a" : "div";
       const link = slug ? ` href="${projectUrl(slug)}"` : "";
       return `<${tag} class="index-row${slug ? " has-detail" : " archive-only"}"${link}>
-        <strong><small>${p.client}</small>${p.title}</strong><span data-label="산업">${p.industry}</span><span data-label="참여 범위">${p.rate || "경력 기록"}</span><span data-label="기간">${formatPeriod(p.period)}</span>
+        <strong><small>${p.client}</small>${p.title}</strong><span data-label="산업">${p.industry}</span><span data-label="참여 범위">${p.rate || "경력 기록"}</span><span data-label="기간">${periodWithMonths(p.period)}</span>
       </${tag}>`;
     }).join("") || `<p class="empty-state">이 분류에 등록된 프로젝트가 없습니다.</p>`;
   };
