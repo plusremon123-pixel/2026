@@ -185,11 +185,16 @@ function initGlobal() {
     document.body.classList.remove("menu-open");
     button?.setAttribute("aria-expanded", "false");
   }));
-  const copy = document.querySelector(".copy-button");
+  const copy = document.querySelector(".contact-email[data-email]");
+  const copyStatus = document.querySelector(".copy-status");
   copy?.addEventListener("click", async () => {
     await navigator.clipboard.writeText(copy.dataset.email);
-    copy.textContent = "Copied";
-    setTimeout(() => copy.textContent = "Copy email", 1600);
+    copy.classList.add("is-copied");
+    if (copyStatus) copyStatus.textContent = "복사되었습니다";
+    setTimeout(() => {
+      copy.classList.remove("is-copied");
+      if (copyStatus) copyStatus.textContent = "";
+    }, 1600);
   });
   const reveal = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("visible"); reveal.unobserve(e.target); }
