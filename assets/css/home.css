@@ -80,6 +80,7 @@ img { display: block; max-width: 100%; }
 .hm-card { display: flex; flex-direction: column; gap: 10px; padding: 28px; border: 1px solid #47606E; color: #fff; text-decoration: none; }
 .hm-card:hover { color: #fff; border-color: #7FDCE8; }
 .hm-card b { font-size: 34px; line-height: 1.2; color: #7FDCE8; }
+.hm-card b small { font-size: 18px; font-weight: 500; letter-spacing: 0; }
 .hm-card .hm-pe { color: #C4D3DA; }
 .hm-card strong { margin-top: 8px; font-size: 19px; }
 .hm-card span.hm-desc { font-size: 15px; color: #C4D3DA; }
