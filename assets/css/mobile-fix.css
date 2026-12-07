@@ -1,0 +1,47 @@
+/* 모바일 프로젝트 목록 개선 (projects.html 전용, style.css 뒤에 로드) */
+@media (max-width: 720px) {
+  body { overflow-x: clip; }
+
+  /* 프로젝트 한 건 = 카드 하나: 회사명 → 제목 → 산업 / 참여 / 기간 */
+  body[data-page="projects"] .project-index .index-row {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 0;
+    min-height: 0;
+    padding: 22px 0 !important;
+  }
+
+  /* 제목은 전체 폭을 쓰고 단어 단위로 줄바꿈 */
+  body[data-page="projects"] .project-index .index-row strong {
+    flex: 0 0 100%;
+    display: grid;
+    gap: 6px;
+    margin: 0 0 6px;
+    font-size: 19px;
+    line-height: 1.45;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  body[data-page="projects"] .project-index .index-row strong small { font-size: 13px; }
+
+  /* 산업·참여 범위·기간은 한 줄(넘치면 아래로) */
+  body[data-page="projects"] .project-index .index-row span {
+    display: inline-block;
+    width: auto;
+    min-height: 0;
+    margin-right: 16px;
+    padding: 0;
+    align-self: auto;
+    justify-self: auto;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+  body[data-page="projects"] .project-index .index-row span::before { content: none !important; }
+  body[data-page="projects"] .project-index .index-row span:nth-of-type(1) {
+    color: var(--ink, #12303d);
+    font-weight: 600;
+  }
+}
