@@ -1,0 +1,114 @@
+/* 홈 전용 스타일 — index.html만 불러옵니다 (style.css와 독립) */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: #122B3A;
+  font: 17px/1.7 Pretendard, "Noto Sans KR", system-ui, sans-serif;
+  word-break: keep-all;
+}
+a { color: #122B3A; }
+a:hover { color: #0B7285; }
+img { display: block; max-width: 100%; }
+.hm-wrap { max-width: 1200px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+.hm-skip { position: absolute; left: -9999px; top: 0; padding: 10px 14px; background: #122B3A; color: #fff; z-index: 10; }
+.hm-skip:focus { left: 0; color: #fff; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes draw { from { stroke-dashoffset: 2400; } to { stroke-dashoffset: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+/* 헤더 */
+.hm-header { background: #35C2D3; }
+.hm-header .hm-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; padding-top: 20px; padding-bottom: 20px; }
+.hm-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.hm-nav a { padding: 10px 14px; font-size: 15px; font-weight: 500; text-decoration: none; }
+
+/* 히어로 */
+.hm-hero { position: relative; overflow: hidden; background: #35C2D3; }
+.hm-hero > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hm-btn svg { flex: none; }
+.hm-route { stroke-dasharray: 2400; animation: draw 3.4s ease-out both; }
+.hm-dot { animation: pop .5s ease both; }
+.hm-hero .hm-wrap { position: relative; padding-top: 56px; padding-bottom: 0; }
+.hm-hero-in { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 40px 48px; }
+.hm-hero-text { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px; align-self: center; padding-bottom: 40px; }
+.hm-hero-text p, .hm-hero-text h1 { margin: 0; }
+.hm-hello { font-size: 20px; font-weight: 700; animation: rise .7s ease both; }
+.hm-hero h1 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; animation: rise .7s ease .12s both; }
+.hm-sub { max-width: 540px; font-size: 19px; animation: rise .7s ease .24s both; }
+.hm-role { font-size: 15px; font-weight: 500; animation: rise .7s ease .32s both; }
+.hm-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; animation: rise .7s ease .4s both; }
+.hm-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 26px; border: 2px solid #122B3A; font-size: 16px; font-weight: 700; text-decoration: none; }
+.hm-btn-fill { background: #122B3A; color: #fff; }
+.hm-btn-fill:hover { color: #fff; background: #0B7285; border-color: #0B7285; }
+.hm-btn-line { color: #122B3A; }
+.hm-btn-line:hover { color: #122B3A; background: rgba(255,255,255,.35); }
+.hm-hero-img { flex: 1 1 420px; min-width: 0; max-width: 660px; margin-left: auto; animation: rise .9s ease .2s both; }
+.hm-hero-img img { width: 100%; height: auto; }
+
+/* 섹션 공통 */
+.hm-sec { padding: 88px 0; }
+.hm-sec h2 { margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+.hm-stack { display: flex; flex-direction: column; gap: 36px; }
+
+/* 함께 일한 회사 */
+.hm-clients { margin: 8px 0 0; padding: 32px 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; border-top: 2px solid #122B3A; border-bottom: 1px solid #C9D6DC; }
+.hm-clients li { display: flex; align-items: center; gap: 28px; font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -.02em; line-height: 1.3; white-space: nowrap; animation: rise .6s ease calc(var(--i, 0) * 40ms) both; }
+.hm-clients li::after { content: ""; display: block; width: 7px; height: 7px; border-radius: 50%; background: #F0643C; }
+.hm-clients li:last-child::after { display: none; }
+
+/* 대표 프로젝트 */
+.hm-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.hm-head h3 { margin: 0; font-size: 24px; line-height: 1.3; }
+.hm-head a { padding: 10px 0; font-size: 15px; font-weight: 700; }
+.hm-list { display: flex; flex-direction: column; border-bottom: 1px solid #C9D6DC; }
+.hm-row { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) 120px 180px; gap: 6px 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid #C9D6DC; color: #122B3A; text-decoration: none; }
+.hm-row:first-child { border-top: 2px solid #122B3A; }
+.hm-row:hover { background: #F2FAFB; }
+.hm-row:hover .hm-ti { color: #0B7285; }
+.hm-co { font-size: 19px; font-weight: 700; }
+.hm-ti { font-size: 17px; font-weight: 500; }
+.hm-in { font-size: 14px; color: #48606D; }
+.hm-pe { font: 14px "IBM Plex Mono", monospace; color: #48606D; white-space: nowrap; }
+
+/* 운영 */
+.hm-dark { background: #122B3A; color: #fff; }
+.hm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.hm-card { display: flex; flex-direction: column; gap: 10px; padding: 28px; border: 1px solid #47606E; color: #fff; text-decoration: none; }
+.hm-card:hover { color: #fff; border-color: #7FDCE8; }
+.hm-card b { font-size: 34px; line-height: 1.2; color: #7FDCE8; }
+.hm-card .hm-pe { color: #C4D3DA; }
+.hm-card strong { margin-top: 8px; font-size: 19px; }
+.hm-card span.hm-desc { font-size: 15px; color: #C4D3DA; }
+
+/* 연락 */
+.hm-contact { background: #35C2D3; }
+.hm-contact h2 { font-size: clamp(28px, 3.4vw, 44px); }
+.hm-contact p { margin: 0; font-size: 18px; }
+.hm-contact .hm-actions { margin-top: 8px; animation: none; }
+
+/* 푸터 */
+.hm-footer { background: #0C1F2A; color: #C4D3DA; font-size: 13px; }
+.hm-footer .hm-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 24px; padding-bottom: 24px; }
+.hm-footer span:last-child { font-family: "IBM Plex Mono", monospace; }
+
+/* 태블릿·모바일 */
+@media (max-width: 860px) {
+  .hm-row { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 22px 0; }
+  .hm-co { flex: 0 0 100%; font-size: 14px; color: #078fa2; }
+  .hm-ti { flex: 0 0 100%; margin-bottom: 4px; font-size: 19px; line-height: 1.45; }
+}
+@media (max-width: 600px) {
+  .hm-wrap { padding-left: 20px; padding-right: 20px; }
+  .hm-header .hm-wrap { padding-top: 12px; padding-bottom: 12px; }
+  .hm-hero .hm-wrap { padding-top: 36px; }
+  .hm-hero-text { padding-bottom: 8px; }
+  .hm-sec { padding: 64px 0; }
+  .hm-clients { gap: 12px 20px; }
+  .hm-clients li { gap: 20px; }
+  .hm-btn { width: 100%; justify-content: space-between; }
+  .hm-card { padding: 22px; }
+}
